@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Applied Statistics Portfolio | HITARTH PANCHAL | Automation & Robotics</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$','$$'], ['\\[','\\]']], processEscapes: true },
+            options: { ignoreHtmlClass: 'no-mathjax' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        :root {
+            --accent: #0ea5e9;
+            --accent2: #6366f1;
+            --accent3: #14b8a6;
+            --surface: rgba(255,255,255,0.6);
+            --surface-dark: rgba(10,18,35,0.7);
+            --border: rgba(14,165,233,0.18);
+            --border-dark: rgba(99,102,241,0.22);
+        }
+        * { scroll-behavior: smooth; font-family: 'DM Sans', sans-serif; }
+        h1, h2, h3, .nav-brand { font-family: 'Syne', sans-serif; }
+
+        body {
+            background: #f0f7ff;
+            color: #0f172a;
+            transition: background-color 0.35s, color 0.25s;
+        }
+        body.dark {
+            background: #060c1a;
+            color: #e2eaf8;
+        }
+
+        /* Animated gradient background blobs */
+        .bg-blobs {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .blob {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.28;
+            animation: blobMove 18s ease-in-out infinite alternate;
+        }
+        .blob-1 { width: 520px; height: 520px; background: radial-gradient(circle, #0ea5e9, #6366f1); top: -120px; left: -100px; animation-delay: 0s; }
+        .blob-2 { width: 400px; height: 400px; background: radial-gradient(circle, #14b8a6, #0ea5e9); bottom: 10%; right: -80px; animation-delay: -6s; }
+        .blob-3 { width: 320px; height: 320px; background: radial-gradient(circle, #6366f1, #14b8a6); top: 40%; left: 40%; animation-delay: -12s; }
+        body.dark .blob { opacity: 0.18; }
+        @keyframes blobMove {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.08); }
+        }
+
+        /* Glass cards */
+        .glass-card {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            border-radius: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 24px rgba(14,165,233,0.08);
+            transition: transform 0.3s cubic-bezier(0.2,0.9,0.4,1.1), box-shadow 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+        body.dark .glass-card {
+            background: var(--surface-dark);
+            border-color: var(--border-dark);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(14,165,233,0.15);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(120deg, #0ea5e9, #6366f1, #14b8a6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            animation: gradShift 6s linear infinite;
+        }
+        @keyframes gradShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        body.dark .gradient-text {
+            background: linear-gradient(120deg, #38bdf8, #818cf8, #2dd4bf);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradShift 6s linear infinite;
+        }
+
+        /* Sticky nav */
+        .sticky-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(240,247,255,0.82);
+            border-bottom: 1px solid rgba(14,165,233,0.1);
+            box-shadow: 0 2px 12px rgba(14,165,233,0.06);
+        }
+        body.dark .sticky-nav {
+            background: rgba(6,12,26,0.88);
+            border-bottom: 1px solid rgba(99,102,241,0.15);
+        }
+
+        /* Nav links with underline animation */
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: inherit;
+            transition: color 0.2s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #0ea5e9, #6366f1);
+            transform: scaleX(0);
+            transition: transform 0.25s;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after { transform: scaleX(1); }
+        .nav-link:hover { color: #0ea5e9; }
+
+        /* Section title */
+        .section-title {
+            font-size: 1.75rem;
+            letter-spacing: -0.5px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, #0ea5e9, #6366f1);
+            border-radius: 3px;
+        }
+
+        /* Accent badge */
+        .badge {
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            color: #fff;
+            border-radius: 999px;
+            padding: 2px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* Theory block */
+        .theory-block {
+            background: rgba(14,165,233,0.05);
+            border: 1px solid rgba(14,165,233,0.12);
+            border-radius: 1rem;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+        }
+        body.dark .theory-block {
+            background: rgba(99,102,241,0.07);
+            border-color: rgba(99,102,241,0.18);
+        }
+
+        /* Stat chips */
+        .stat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(14,165,233,0.1);
+            border: 1px solid rgba(14,165,233,0.2);
+            border-radius: 999px;
+            padding: 3px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        body.dark .stat-chip {
+            background: rgba(99,102,241,0.15);
+            border-color: rgba(99,102,241,0.3);
+        }
+
+        /* Highlighted info boxes */
+        .info-box {
+            border-radius: 1rem;
+            padding: 0.85rem 1rem;
+            font-size: 0.875rem;
+        }
+        .info-blue { background: rgba(14,165,233,0.08); border-left: 3px solid #0ea5e9; }
+        .info-violet { background: rgba(99,102,241,0.08); border-left: 3px solid #6366f1; }
+        .info-teal { background: rgba(20,184,166,0.08); border-left: 3px solid #14b8a6; }
+
+        body.dark .info-blue { background: rgba(14,165,233,0.12); }
+        body.dark .info-violet { background: rgba(99,102,241,0.12); }
+        body.dark .info-teal { background: rgba(20,184,166,0.1); }
+
+        .chart-container canvas { max-height: 260px; width: 100%; }
+
+        /* Download button */
+        .btn-download {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            color: #fff;
+            border-radius: 999px;
+            padding: 0.45rem 1.2rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-family: 'Syne', sans-serif;
+            letter-spacing: 0.03em;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+        .btn-download:hover { opacity: 0.88; transform: scale(0.97); }
+
+        /* Dark toggle */
+        #darkModeToggle {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(14,165,233,0.1);
+            border: 1px solid rgba(14,165,233,0.2);
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        #darkModeToggle:hover { background: rgba(14,165,233,0.2); }
+
+        /* Hero icon area */
+        .hero-icon-box {
+            background: linear-gradient(135deg, rgba(14,165,233,0.15), rgba(99,102,241,0.15));
+            border: 1px solid rgba(14,165,233,0.25);
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .section-title { font-size: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="sticky-nav fixed top-0 w-full z-50 py-3 px-5 md:px-10 flex justify-between items-center">
+        <div class="nav-brand text-xl font-extrabold tracking-tight flex items-center gap-2">
+            <span class="gradient-text">Stats4Robotics</span>
+            <span class="hidden md:inline-block badge">4th Sem</span>
+        </div>
+        <div class="flex gap-4 md:gap-7 items-center">
+            <a href="#ch1" class="nav-link">Ch.1</a>
+            <a href="#ch2" class="nav-link">Ch.2</a>
+            <a href="#ch3" class="nav-link">Ch.3</a>
+            <a href="#ch4" class="nav-link">Ch.4</a>
+            <a href="#assess" class="nav-link">Assess</a>
+            <button id="darkModeToggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon text-sky-500 dark-hidden text-sm"></i>
+                <i class="fas fa-sun text-yellow-400 sun-icon text-sm" style="display:none"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-24 px-4 md:px-8 max-w-7xl mx-auto pb-16" style="position:relative;z-index:1;">
+
+        <!-- Hero -->
+        <div class="glass-card p-6 md:p-10 mb-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="flex items-center gap-3 mb-2 flex-wrap">
+                    <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">
+                        📊 Applied Statistics<br class="hidden md:block"> for Automation
+                    </h1>
+                </div>
+                <p class="text-base mt-2 opacity-70 font-medium">Robotics & Control Systems &nbsp;·&nbsp; 4th Semester</p>
+                <div class="mt-4 flex flex-wrap gap-3">
+                    <span class="stat-chip"><i class="fas fa-user-graduate text-sky-500"></i> HITARTH PANCHAL</span>
+                    <span class="stat-chip"><i class="fas fa-id-card text-indigo-500"></i> USN: 01FE25BAR702</span>
+                    <span class="stat-chip"><i class="fas fa-robot text-teal-500"></i> Automation & Robotics</span>
+                </div>
+            </div>
+            <div class="hero-icon-box min-w-[130px]">
+                <i class="fas fa-chart-line text-4xl text-sky-500 mb-2"></i>
+                <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400 mt-1">Data-driven<br>Precision</p>
+            </div>
+        </div>
+
+        <!-- ========================= CHAPTER 1 ========================= -->
+        <section id="ch1" class="mb-20">
+            <h2 class="section-title font-bold mb-7">📁 Chapter 1 – Data Characterization in Automation Systems</h2>
+            <div class="glass-card p-6 md:p-8">
+                <p class="font-semibold text-base mb-1">🔧 Anchor dataset: Robotic positional deviation (mm) – 12 cycles</p>
+                <pre class="bg-black/5 dark:bg-white/5 p-3 rounded-xl my-3 font-mono text-sm border border-sky-100 dark:border-indigo-900/50">[2.1, 1.9, 2.2, 2.0, 2.3, 1.8, 2.1, 2.2, 2.0, 1.9, 2.4, 2.1]</pre>
+
+                <div class="theory-block">
+                    <h3 class="font-bold text-lg mb-3">📖 Theoretical foundations & formulas</h3>
+                    <div class="grid md:grid-cols-2 gap-5 text-sm">
+                        <div class="space-y-1">
+                            <p><strong>Mean (average):</strong> $$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$</p>
+                            <p><strong>Median:</strong> Middle value when sorted. If n even, average of two middle values.</p>
+                            <p><strong>Mode:</strong> Most frequent value.</p>
+                            <p><strong>Variance (sample):</strong> $$s^2 = \frac{\sum (x_i - \bar{x})^2}{n-1}$$</p>
+                            <p><strong>Standard deviation:</strong> $$s = \sqrt{s^2}$$</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p><strong>Coefficient of Variation (CV):</strong> $$CV = \frac{s}{\bar{x}} \times 100\%$$</p>
+                            <p><strong>Quartiles & IQR:</strong> Q1 (25th percentile), Q3 (75th), IQR = Q3 – Q1.</p>
+                            <p><strong>Outlier rule (1.5×IQR):</strong> Lower = Q1 – 1.5·IQR, Upper = Q3 + 1.5·IQR.</p>
+                            <p><strong>Mean error / Bias:</strong> \(\bar{x} - \text{Target}\)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mt-5">
+                    <div>
+                        <p class="font-semibold text-sm mb-2">📌 Computed Results</p>
+                        <div class="space-y-2">
+                            <div class="info-box info-blue">Mean = <strong>2.083 mm</strong> &nbsp;|&nbsp; Median = <strong>2.1 mm</strong> &nbsp;|&nbsp; Mode = <strong>2.1 mm</strong></div>
+                            <div class="info-box info-violet">Variance = <strong>0.035</strong>, σ = <strong>0.187 mm</strong> &nbsp;|&nbsp; CV = <strong>9.0%</strong></div>
+                            <div class="info-box info-teal">Q1 = 1.95, Q3 = 2.2 → IQR = <strong>0.25 mm</strong></div>
+                            <div class="info-box info-blue">Outlier bounds (1.5×IQR): [1.575, 2.575] → <strong>✅ No outliers</strong></div>
+                            <div class="info-box info-violet">Bias (target 2.0 mm) = <strong>+0.083 mm</strong> (negligible)</div>
+                        </div>
+                        <div class="mt-3 p-3 rounded-xl text-sm info-box info-teal">
+                            <i class="fas fa-microchip text-teal-500 mr-1"></i>
+                            <strong>Accuracy vs Repeatability:</strong> High repeatability (σ = 0.187 mm) with minimal bias. System suitable for precision assembly.
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="histogramChart" height="250"></canvas>
+                        <p class="text-xs text-center mt-1 opacity-60">Histogram: positional deviation bins [mm]</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-sm border-t pt-4 border-sky-100 dark:border-indigo-900/40 italic opacity-80">
+                    🏭 <strong>Engineering conclusion:</strong> Stable, symmetric, repeatable process — no outliers → ideal for precision assembly tasks.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= CHAPTER 2 ========================= -->
+        <section id="ch2" class="mb-20">
+            <h2 class="section-title font-bold mb-7">🎲 Chapter 2 – Probabilistic Modeling of Uncertainty</h2>
+            <div class="glass-card p-6 md:p-8 space-y-5">
+                <div class="theory-block">
+                    <h3 class="font-bold text-base mb-3">📐 Probability axioms & key rules</h3>
+                    <div class="grid md:grid-cols-2 gap-5 text-sm">
+                        <div class="space-y-1">
+                            <p><strong>Sample space (S):</strong> Set of all outcomes. Event: subset of S.</p>
+                            <p><strong>Axioms:</strong> \(P(S)=1\), \(0\le P(E)\le1\), for disjoint events \(P(\bigcup E_i)=\sum P(E_i)\).</p>
+                            <p><strong>Addition rule:</strong> \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\).</p>
+                            <p><strong>Multiplication rule (independent):</strong> \(P(A\cap B)=P(A)P(B)\).</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p><strong>Conditional probability:</strong> \(P(A|B)=\frac{P(A\cap B)}{P(B)}\).</p>
+                            <p><strong>Law of Total Probability:</strong> \(P(B)=\sum_i P(A_i)P(B|A_i)\).</p>
+                            <p><strong>Bayes' theorem:</strong> \(P(A_i|B)=\frac{P(A_i)P(B|A_i)}{\sum_j P(A_j)P(B|A_j)}\).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5 text-sm">
+                    <div class="info-box info-blue">
+                        <i class="fas fa-dice-d6 text-sky-500 mr-1"></i>
+                        <strong>Total probability – Production lines:</strong><br>
+                        3 lines: L1 (30%, defect 2%), L2 (45%, 3%), L3 (25%, 4%).<br>
+                        Overall defect rate = \(0.3×0.02 + 0.45×0.03 + 0.25×0.04 = \mathbf{0.0295}\) (2.95%).
+                    </div>
+                    <div class="info-box info-violet">
+                        <i class="fas fa-brain text-indigo-500 mr-1"></i>
+                        <strong>Bayesian fault diagnosis:</strong><br>
+                        Prior \(P(F)=0.02\), sensitivity \(P(Alarm|F)=0.98\), false alarm rate = 0.04.<br>
+                        \(P(Alarm)=0.0588\) → Posterior \(P(F|Alarm)=\mathbf{0.333}\) (33.3%).<br>
+                        <span class="opacity-75">Low prior yields moderate posterior → redundant sensors advised.</span>
+                    </div>
+                </div>
+
+                <div class="info-box info-teal text-sm">
+                    💡 <strong>Interpretation:</strong> Bayesian updating is essential for automated inspection (vision, vibration) to minimize false alarms and improve system reliability.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= CHAPTER 3 ========================= -->
+        <section id="ch3" class="mb-20">
+            <h2 class="section-title font-bold mb-7">📈 Chapter 3 – Statistical Distribution Models</h2>
+            <div class="grid lg:grid-cols-2 gap-7">
+                <!-- Binomial -->
+                <div class="glass-card p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="badge">Discrete</span>
+                        <h3 class="text-lg font-bold">📉 Binomial Distribution</h3>
+                    </div>
+                    <p class="text-sm mb-1">PMF: \(P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}\)</p>
+                    <p class="text-sm">For n=50, p=0.04: Mean = np = <strong>2.0</strong>, σ = √[np(1-p)] = <strong>1.386</strong></p>
+                    <div class="flex flex-wrap gap-2 mt-2 text-xs">
+                        <span class="stat-chip">P(X=2) = 0.2652</span>
+                        <span class="stat-chip">P(X=0) = 0.1299</span>
+                        <span class="stat-chip">P(X>3) = 0.1574</span>
+                    </div>
+                    <div class="chart-container mt-3"><canvas id="binomChart" height="200"></canvas></div>
+                </div>
+                <!-- Poisson -->
+                <div class="glass-card p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="badge">Discrete</span>
+                        <h3 class="text-lg font-bold">⚡ Poisson Distribution</h3>
+                    </div>
+                    <p class="text-sm">\(P(X=k)=e^{-\lambda}\lambda^k/k!\) &nbsp;·&nbsp; λ = 1.0 failures/board</p>
+                    <p class="text-sm">Mean = Variance = <strong>1.0</strong></p>
+                    <div class="flex flex-wrap gap-2 mt-2 text-xs">
+                        <span class="stat-chip">P(X=0) = 0.3679</span>
+                        <span class="stat-chip">P(X=2) = 0.1839</span>
+                        <span class="stat-chip">P(X≥3) = 0.0803</span>
+                    </div>
+                    <div class="chart-container mt-3"><canvas id="poissonChart" height="200"></canvas></div>
+                </div>
+                <!-- Normal -->
+                <div class="glass-card p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="badge">Continuous</span>
+                        <h3 class="text-lg font-bold">🔔 Normal Distribution</h3>
+                    </div>
+                    <p class="text-sm">\(X\sim N(\mu,\sigma^2)\), pdf: \(f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}\)</p>
+                    <p class="text-sm mt-1">Placement deviation \(N(0.50,0.08^2)\), spec [0.30,0.70] → Z=±2.5 → <strong>98.76%</strong> within spec. 95th pct = 0.6316 mm.</p>
+                    <p class="text-sm mt-1"><strong>Empirical rule:</strong> 68% (μ±σ), 95% (μ±2σ), 99.7% (μ±3σ). Gripper Z_A=2.40, Wrist Z_B=2.80 → wrist more unusual.</p>
+                    <div class="chart-container mt-2"><canvas id="normalPdfChart" height="200"></canvas></div>
+                </div>
+                <!-- CLT & Joint -->
+                <div class="glass-card p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="badge">Sampling</span>
+                        <h3 class="text-lg font-bold">📐 CLT & Joint Distributions</h3>
+                    </div>
+                    <p class="text-sm"><strong>Central Limit Theorem:</strong> \(\bar{X}\sim N(\mu, \sigma/\sqrt{n})\) approx.</p>
+                    <p class="text-sm">Cycle time μ=12.0s, σ=1.8s, n=36 → SE=0.30s, \(P(\bar{X}>12.5)=0.0475\) (Z=1.667).</p>
+                    <p class="text-sm mt-1"><strong>Covariance & Correlation:</strong> \(r=\frac{\text{Cov}(X,Y)}{s_X s_Y}\)</p>
+                    <p class="text-sm">Paired data (deviation vs temperature): Cov = 0.2557, <strong>r = 0.9996</strong> → near-perfect positive linear relation (thermal expansion).</p>
+                    <div class="chart-container mt-2"><canvas id="scatterPlot" height="200"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= CHAPTER 4 ========================= -->
+        <section id="ch4" class="mb-20">
+            <h2 class="section-title font-bold mb-7">📐 Chapter 4 – Statistical Inference for Automation Decisions</h2>
+            <div class="glass-card p-6 md:p-8 space-y-6">
+                <div class="theory-block">
+                    <h3 class="font-bold text-base mb-3">Confidence Intervals & Hypothesis Testing</h3>
+                    <div class="grid md:grid-cols-2 gap-5 text-sm">
+                        <div class="space-y-1">
+                            <p><strong>Z-interval (σ known):</strong> \(\bar{x} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\)</p>
+                            <p><strong>t-interval (σ unknown):</strong> \(\bar{x} \pm t_{\alpha/2, n-1}\frac{s}{\sqrt{n}}\)</p>
+                            <p><strong>CI for proportion:</strong> \(\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}\)</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p><strong>Steps:</strong> H₀, H₁, test stat, critical value / p-value, decision.</p>
+                            <p><strong>t-statistic:</strong> \(t = \frac{\bar{x}-\mu_0}{s/\sqrt{n}}\)</p>
+                            <p><strong>Z-statistic:</strong> \(Z = \frac{\bar{x}-\mu_0}{\sigma/\sqrt{n}}\)</p>
+                            <p><strong>Type I error (α):</strong> reject true H₀. &nbsp;<strong>Type II (β):</strong> fail to reject false H₀.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4 text-sm">
+                    <div class="info-box info-blue"><strong>Z-interval (σ known):</strong><br>n=36, \(\bar{x}=12.5\), σ=1.8 → 95% CI = <strong>[11.912, 13.088]</strong></div>
+                    <div class="info-box info-violet"><strong>t-interval (σ unknown):</strong><br>n=12, \(\bar{x}=2.08\), s=0.187 → 95% CI = <strong>[1.961, 2.199]</strong> mm</div>
+                    <div class="info-box info-teal"><strong>CI for proportion:</strong><br>4/100 defects → 95% CI = <strong>[0.0016, 0.0784]</strong></div>
+                </div>
+
+                <div class="flex flex-wrap gap-6">
+                    <div class="flex-1 min-w-[220px]">
+                        <h3 class="font-bold text-base mb-2">📌 Hypothesis Testing Examples</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="info-box info-blue"><strong>t-test (σ unknown):</strong> H₀: μ=2.0 vs H₁: μ≠2.0, n=12, t=1.481, df=11, t_crit=2.201 → <strong>Fail to reject H₀</strong> (p≈0.166). No significant bias.</div>
+                            <div class="info-box info-violet"><strong>Z-test (σ known):</strong> σ=0.2, n=30, \(\bar{x}=2.09\) → Z=2.46 > 1.96 → <strong>Reject H₀</strong>. Process mean shifted.</div>
+                            <div class="info-box info-teal text-xs">⚠️ Type I error may cause unnecessary recalibration; Type II may allow defective products. Balance both risks carefully.</div>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-[200px] border-l pl-5 border-sky-100 dark:border-indigo-900/40 text-sm">
+                        <p class="font-bold mb-2">🎯 Statistical vs Practical Significance</p>
+                        <p>A small shift may be <em>statistically</em> significant but not <em>practically</em> important if within engineering tolerance. Always combine statistical results with domain knowledge and manufacturing context.</p>
+                        <div class="mt-4 text-xs opacity-60 text-center">CI width comparison: known σ yields narrower intervals than estimated s.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= ASSESSMENTS ========================= -->
+        <section id="assess" class="mb-16">
+            <h2 class="section-title font-bold mb-7">📄 Lab Assessments (4 PDFs) & Instructor Credit</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
+                <div class="glass-card w-full max-w-[210px] p-5 text-center flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/30 flex items-center justify-center">
+                        <i class="fas fa-file-pdf text-2xl text-red-500"></i>
+                    </div>
+                    <p class="font-bold text-sm">Lab Assessment 1</p>
+                    <p class="text-xs opacity-60">Data Characterization</p>
+                    <a href="Lab_Assessment_1_01FE25BAR702.pdf" download class="btn-download mt-1"><i class="fas fa-download text-xs"></i> Download</a>
+                </div>
+                <div class="glass-card w-full max-w-[210px] p-5 text-center flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/30 flex items-center justify-center">
+                        <i class="fas fa-file-pdf text-2xl text-red-500"></i>
+                    </div>
+                    <p class="font-bold text-sm">Lab Assessment 2</p>
+                    <p class="text-xs opacity-60">Probability & Bayes</p>
+                    <a href="Lab_Assessment_2_01FE25BAR702.pdf" download class="btn-download mt-1"><i class="fas fa-download text-xs"></i> Download</a>
+                </div>
+                <div class="glass-card w-full max-w-[210px] p-5 text-center flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/30 flex items-center justify-center">
+                        <i class="fas fa-file-pdf text-2xl text-red-500"></i>
+                    </div>
+                    <p class="font-bold text-sm">Assessment 3</p>
+                    <p class="text-xs opacity-60">Distributions + CLT</p>
+                    <a href="Lab_Assessment_3_01FE25BAR702.pdf" download class="btn-download mt-1"><i class="fas fa-download text-xs"></i> Download</a>
+                </div>
+                <div class="glass-card w-full max-w-[210px] p-5 text-center flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/30 flex items-center justify-center">
+                        <i class="fas fa-file-pdf text-2xl text-red-500"></i>
+                    </div>
+                    <p class="font-bold text-sm">Assessment 4</p>
+                    <p class="text-xs opacity-60">Inference & CI</p>
+                    <a href="Lab_Assessment_4_01FE25BAR702.pdf" download class="btn-download mt-1"><i class="fas fa-download text-xs"></i> Download</a>
+                </div>
+            </div>
+
+            <div class="mt-8 glass-card py-4 px-6 text-center text-sm">
+                <i class="fas fa-chalkboard-user text-sky-500"></i>
+                <strong> Instructor:</strong> Dr. Narayan Swamy &nbsp;·&nbsp; Automation & Robotics, KLE Technological University, Hubballi.
+                <p class="text-xs mt-1 opacity-60">Course capstone – Industry 4.0 statistics integration</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="max-w-7xl mx-auto px-4 pb-8 text-xs text-center opacity-50 border-t border-sky-100 dark:border-indigo-900/30 pt-6" style="position:relative;z-index:1;">
+        <i class="fas fa-chart-simple"></i> All charts interactive &nbsp;·&nbsp; MathJax-enabled formulas &nbsp;·&nbsp; Glassmorphism + Dark mode &nbsp;·&nbsp; GSAP scroll animations
+        <br>📐 Covariance & correlation computed from sample: 0.2557, r=0.9996 (confirms thermal drift effect).
+        <br>📎 <strong>PDF setup:</strong> Rename your PDFs to <code>Lab_Assessment_1_01FE25BAR702.pdf</code> … <code>Lab_Assessment_4_01FE25BAR702.pdf</code> and place them alongside <code>index.html</code>.
+    </div>
+
+    <script>
+        // ---------- CHARTS ----------
+        const histLabels = ['1.75-1.95', '1.95-2.15', '2.15-2.35', '2.35-2.55'];
+        const histFreq = [2, 7, 2, 1];
+        function binomProb(k, n=50, p=0.04) {
+            let comb = (n, k) => { if(k<0||k>n) return 0; let r=1; for(let i=1;i<=k;i++) r=r*(n-i+1)/i; return r; };
+            return comb(n,k) * Math.pow(p,k) * Math.pow(1-p, n-k);
+        }
+        const binomLabels = [...Array(9).keys()];
+        const binomValues = binomLabels.map(k => binomProb(k));
+        function poissonProb(k, lam=1.0) { let fact=(n)=>n<=1?1:n*fact(n-1); return Math.exp(-lam)*Math.pow(lam,k)/fact(k); }
+        const poissonLabels = [...Array(7).keys()];
+        const poissonValues = poissonLabels.map(k => poissonProb(k));
+        const normX = [], normY = [];
+        for(let z=-3.2; z<=3.2; z+=0.1) { normX.push(z.toFixed(1)); normY.push((1/Math.sqrt(2*Math.PI))*Math.exp(-0.5*z*z)); }
+        const scatterX = [0.45,0.52,0.48,0.60,0.55,0.42,0.58,0.50];
+        const scatterY = [248,252,250,258,255,246,256,251];
+        let chartInstances = [];
+
+        function destroyCharts() { chartInstances.forEach(ch => { if(ch) ch.destroy(); }); chartInstances = []; }
+
+        function initCharts(darkMode=false) {
+            destroyCharts();
+            const textColor = darkMode ? '#c7d6f5' : '#1e293b';
+            const gridColor = darkMode ? '#1e2d4a' : '#e2e8f0';
+            const accentColors = ['#0ea5e9','#6366f1','#14b8a6','#f97316'];
+
+            // Histogram
+            new Chart(document.getElementById('histogramChart').getContext('2d'), {
+                type: 'bar', data: { labels: histLabels, datasets: [{ label: 'Frequency', data: histFreq, backgroundColor: ['#0ea5e9cc','#6366f1cc','#14b8a6cc','#f97316cc'], borderRadius: 10, borderSkipped: false }] },
+                options: { responsive: true, maintainAspectRatio: true, scales: { y: { ticks: { color: textColor }, grid: { color: gridColor } }, x: { ticks: { color: textColor }, grid: { color: 'transparent' } } }, plugins: { legend: { labels: { color: textColor } } } }
+            });
+            // Binomial
+            new Chart(document.getElementById('binomChart').getContext('2d'), {
+                type: 'bar', data: { labels: binomLabels.map(l=>`k=${l}`), datasets: [{ label: 'P(X=k)', data: binomValues, backgroundColor: '#0ea5e9bb', borderRadius: 8, borderSkipped: false }] },
+                options: { responsive: true, scales: { y: { ticks: { color: textColor }, grid: { color: gridColor } }, x: { ticks: { color: textColor, font:{size:10} }, grid: { color: 'transparent' } } }, plugins: { legend: { labels: { color: textColor } } } }
+            });
+            // Poisson
+            new Chart(document.getElementById('poissonChart').getContext('2d'), {
+                type: 'bar', data: { labels: poissonLabels.map(l=>`k=${l}`), datasets: [{ label: 'Poisson P(X=k)', data: poissonValues, backgroundColor: '#6366f1bb', borderRadius: 8, borderSkipped: false }] },
+                options: { responsive: true, scales: { y: { ticks: { color: textColor }, grid: { color: gridColor } }, x: { ticks: { color: textColor, font:{size:10} }, grid: { color: 'transparent' } } }, plugins: { legend: { labels: { color: textColor } } } }
+            });
+            // Normal PDF
+            new Chart(document.getElementById('normalPdfChart').getContext('2d'), {
+                type: 'line', data: { labels: normX, datasets: [{ label: 'f(z)', data: normY, borderColor: '#14b8a6', borderWidth: 2.5, fill: { target: 'origin', above: darkMode ? 'rgba(20,184,166,0.12)' : 'rgba(20,184,166,0.1)' }, tension: 0.3, pointRadius: 0 }] },
+                options: { responsive: true, scales: { y: { title: { display: true, text: 'Density', color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } }, x: { title: { display: true, text: 'Z-score', color: textColor }, ticks: { color: textColor, maxTicksLimit: 9, font:{size:10} } } }, plugins: { legend: { labels: { color: textColor } } } }
+            });
+            // Scatter
+            new Chart(document.getElementById('scatterPlot').getContext('2d'), {
+                type: 'scatter', data: { datasets: [{ label: 'Deviation vs Temperature', data: scatterX.map((x,i)=>({x,y:scatterY[i]})), backgroundColor: '#f97316', borderColor: '#fff', borderWidth: 1.5, pointRadius: 7, pointHoverRadius: 9 }] },
+                options: { responsive: true, scales: { x: { title: { display: true, text: 'Positional deviation (mm)', color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } }, y: { title: { display: true, text: 'Temperature (°C)', color: textColor }, ticks: { color: textColor }, grid: { color: gridColor } } }, plugins: { tooltip: { callbacks: { label: (ctx)=>`(${ctx.parsed.x} mm, ${ctx.parsed.y} °C)` } }, legend: { labels: { color: textColor } } } }
+            });
+        }
+
+        // Dark mode
+        const darkToggle = document.getElementById('darkModeToggle');
+        const moonIcon = darkToggle.querySelector('.dark-hidden');
+        const sunIcon = darkToggle.querySelector('.sun-icon');
+
+        function applyDark(active) {
+            document.body.classList.toggle('dark', active);
+            localStorage.setItem('darkMode', active);
+            moonIcon.style.display = active ? 'none' : '';
+            sunIcon.style.display = active ? '' : 'none';
+            initCharts(active);
+        }
+
+        const savedDark = localStorage.getItem('darkMode') === 'true';
+        applyDark(savedDark);
+
+        darkToggle.addEventListener('click', () => applyDark(!document.body.classList.contains('dark')));
+
+        // GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                gsap.fromTo(card, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out', scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none reverse' } });
+            });
+            if (window.MathJax) MathJax.typesetPromise();
+        });
+        window.addEventListener('resize', () => chartInstances.forEach(ch => ch?.resize?.()));
+    </script>
+</body>
+</html>
